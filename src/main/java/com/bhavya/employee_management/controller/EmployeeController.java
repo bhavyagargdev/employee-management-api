@@ -38,8 +38,8 @@ public class EmployeeController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Employee> update(@PathVariable int id, @RequestParam String field, @RequestParam String newValue){
-        Employee updated = employeeService.update(id,field,newValue);
+    public ResponseEntity<Employee> update(@PathVariable int id, @RequestBody Employee emp){
+        Employee updated = employeeService.update(id,emp);
         if(updated!=null){
             return ResponseEntity.ok(updated);
         }
