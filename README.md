@@ -23,7 +23,7 @@ src/main/java/com/bhavya/employee_management/
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/https-bhav/employee-management-api.git
+   git clone https://github.com/bhavyagargdev/employee-management-api.git
    cd employee-management-api
    ```
 
