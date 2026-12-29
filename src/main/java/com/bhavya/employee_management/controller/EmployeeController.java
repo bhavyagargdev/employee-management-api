@@ -47,8 +47,8 @@ public class EmployeeController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteEmp(@PathVariable int id){
+    public ResponseEntity<Void> deleteEmp(@PathVariable int id){
         boolean isDeleted = employeeService.deleteEmp(id);
-        return isDeleted ? ResponseEntity.ok("Deletion successful") : ResponseEntity.status(HttpStatus.NOT_FOUND).body("Employee with given id do not exist.");
+        return isDeleted ? ResponseEntity.noContent().build() : ResponseEntity.status(HttpStatus.NOT_FOUND).build();
     }
 }

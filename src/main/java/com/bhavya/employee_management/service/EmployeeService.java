@@ -10,9 +10,9 @@ import java.util.List;
 
 @Service
 public class EmployeeService {
-    EmployeeRepository employeeRepository;
+    private final EmployeeRepository employeeRepository;
 
-    EmployeeService(EmployeeRepository employeeRepository){
+    public EmployeeService(EmployeeRepository employeeRepository){
         this.employeeRepository = employeeRepository;
     }
 
