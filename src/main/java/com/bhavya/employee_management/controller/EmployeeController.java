@@ -1,6 +1,5 @@
 package com.bhavya.employee_management.controller;
 
-import com.bhavya.employee_management.exception.EmployeeNotFound;
 import com.bhavya.employee_management.service.EmployeeService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
