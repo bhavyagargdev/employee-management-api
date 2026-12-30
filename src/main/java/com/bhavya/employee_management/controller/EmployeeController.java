@@ -1,5 +1,6 @@
 package com.bhavya.employee_management.controller;
 
+import com.bhavya.employee_management.exception.EmployeeNotFound;
 import com.bhavya.employee_management.service.EmployeeService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -29,11 +30,7 @@ public class EmployeeController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Employee> getEmp(@PathVariable int id){
-        Employee get = employeeService.getEmp(id);
-        if(get!=null){
-            return ResponseEntity.ok(get);
-        }
-        return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(employeeService.getEmp(id));
     }
 
     @PutMapping("/{id}")

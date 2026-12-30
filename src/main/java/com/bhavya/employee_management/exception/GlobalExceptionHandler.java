@@ -19,4 +19,10 @@ public class GlobalExceptionHandler {
         e.getBindingResult().getFieldErrors().forEach(error-> errors.put(error.getField(),error.getDefaultMessage()));
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errors);
     }
+
+    @ExceptionHandler(EmployeeNotFound.class)
+    public ResponseEntity<Map<String,String>> handleEmpNotFound(EmployeeNotFound e){
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", e.getMessage()));
+    }
 }

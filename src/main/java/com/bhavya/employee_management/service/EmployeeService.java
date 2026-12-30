@@ -1,5 +1,6 @@
 package com.bhavya.employee_management.service;
 
+import com.bhavya.employee_management.exception.EmployeeNotFound;
 import com.bhavya.employee_management.model.Employee;
 import com.bhavya.employee_management.repository.EmployeeRepository;
 import lombok.RequiredArgsConstructor;
@@ -21,7 +22,7 @@ public class EmployeeService {
     }
 
     public Employee getEmp(int id) {
-        return employeeRepository.findById(id).orElse(null);
+        return employeeRepository.findById(id).orElseThrow(()->new EmployeeNotFound(id));
     }
 
     public Employee update(int id, Employee emp) {
