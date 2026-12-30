@@ -1,6 +1,7 @@
 package com.bhavya.employee_management.controller;
 
 import com.bhavya.employee_management.service.EmployeeService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -21,7 +22,7 @@ public class EmployeeController {
     }
 
     @PostMapping
-    public ResponseEntity<Employee> createEmp(@RequestBody Employee emp){
+    public ResponseEntity<Employee> createEmp(@RequestBody @Valid Employee emp){
         Employee created = employeeService.createEmp(emp);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
@@ -36,7 +37,7 @@ public class EmployeeController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Employee> update(@PathVariable int id, @RequestBody Employee emp){
+    public ResponseEntity<Employee> update(@PathVariable int id, @RequestBody @Valid Employee emp){
         Employee updated = employeeService.update(id,emp);
         if(updated!=null){
             return ResponseEntity.ok(updated);
