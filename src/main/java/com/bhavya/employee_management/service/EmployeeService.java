@@ -2,19 +2,15 @@ package com.bhavya.employee_management.service;
 
 import com.bhavya.employee_management.model.Employee;
 import com.bhavya.employee_management.repository.EmployeeRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class EmployeeService {
     private final EmployeeRepository employeeRepository;
-
-    public EmployeeService(EmployeeRepository employeeRepository){
-        this.employeeRepository = employeeRepository;
-    }
 
     public List<Employee> getEmpList() {
         return employeeRepository.findAll();

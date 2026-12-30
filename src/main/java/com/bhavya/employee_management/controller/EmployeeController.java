@@ -1,6 +1,7 @@
 package com.bhavya.employee_management.controller;
 
 import com.bhavya.employee_management.service.EmployeeService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -9,13 +10,10 @@ import com.bhavya.employee_management.model.Employee;
 import java.util.List;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/employees")
 public class EmployeeController {
     private final EmployeeService employeeService;
-
-    public EmployeeController(EmployeeService employeeService){
-        this.employeeService = employeeService;
-    }
 
     @GetMapping
     public ResponseEntity<List<Employee>> getEmpList(){
