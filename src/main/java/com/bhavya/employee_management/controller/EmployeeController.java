@@ -23,8 +23,7 @@ public class EmployeeController {
 
     @PostMapping
     public ResponseEntity<Employee> createEmp(@RequestBody @Valid Employee emp){
-        Employee created = employeeService.createEmp(emp);
-        return ResponseEntity.status(HttpStatus.CREATED).body(created);
+        return ResponseEntity.status(HttpStatus.CREATED).body(employeeService.createEmp(emp));
     }
 
     @GetMapping("/{id}")
@@ -33,17 +32,13 @@ public class EmployeeController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Employee> update(@PathVariable int id, @RequestBody @Valid Employee emp){
-        Employee updated = employeeService.update(id,emp);
-        if(updated!=null){
-            return ResponseEntity.ok(updated);
-        }
-        return ResponseEntity.notFound().build();
+    public ResponseEntity<Employee> updateEmp(@PathVariable int id, @RequestBody @Valid Employee emp){
+        return ResponseEntity.ok(employeeService.updateEmp(id,emp));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteEmp(@PathVariable int id){
-        boolean isDeleted = employeeService.deleteEmp(id);
-        return isDeleted ? ResponseEntity.noContent().build() : ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        employeeService.deleteEmp(id);
+        return ResponseEntity.noContent().build();
     }
 }

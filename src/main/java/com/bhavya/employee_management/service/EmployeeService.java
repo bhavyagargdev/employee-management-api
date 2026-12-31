@@ -25,26 +25,22 @@ public class EmployeeService {
         return employeeRepository.findById(id).orElseThrow(()->new EmployeeNotFound(id));
     }
 
-    public Employee update(int id, Employee emp) {
-        Employee updated = employeeRepository.findById(id).orElse(null);
+    public Employee updateEmp(int id, Employee emp) {
+        Employee updated = employeeRepository.findById(id).orElseThrow(()->new EmployeeNotFound(id));
 
-        if(updated!=null) {
-            updated.setName(emp.getName());
-            updated.setEmail(emp.getEmail());
-            updated.setSalary(emp.getSalary());
-            return employeeRepository.save(updated);
-        }
-        return null;
+        updated.setName(emp.getName());
+        updated.setEmail(emp.getEmail());
+        updated.setSalary(emp.getSalary());
+        updated.setDepartment(emp.getDepartment());
+        return employeeRepository.save(updated);
     }
 
-    public boolean deleteEmp(int id) {
+    public void deleteEmp(int id) {
         boolean exists = employeeRepository.existsById(id);
         if(exists){
             employeeRepository.deleteById(id);
-            return true;
+            return;
         }
-        else{
-            return false;
-        }
+        throw new EmployeeNotFound(id);
     }
 }
