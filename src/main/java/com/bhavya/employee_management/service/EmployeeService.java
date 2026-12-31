@@ -4,28 +4,30 @@ import com.bhavya.employee_management.exception.EmployeeNotFound;
 import com.bhavya.employee_management.model.Employee;
 import com.bhavya.employee_management.repository.EmployeeRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class EmployeeService {
     private final EmployeeRepository employeeRepository;
 
-    public List<Employee> getEmpList(String name, String department) {
+    public Page<Employee> getEmpList(int page, int size, String name, String department) {
+        Pageable pageable = PageRequest.of(page,size);
         boolean hasName = name!=null && !name.isBlank();
         boolean hasDept = department!=null && !department.isBlank();
         if(hasName && hasDept){
-            return employeeRepository.findByNameContainingIgnoreCaseAndDepartmentIgnoreCase(name,department);
+            return employeeRepository.findByNameContainingIgnoreCaseAndDepartmentIgnoreCase(name,department, pageable);
         }
         if(hasName){
-            return employeeRepository.findByNameContainingIgnoreCase(name);
+            return employeeRepository.findByNameContainingIgnoreCase(name, pageable);
         }
         if(hasDept){
-            return employeeRepository.findByDepartmentIgnoreCase(department);
+            return employeeRepository.findByDepartmentIgnoreCase(department, pageable);
         }
-        return employeeRepository.findAll();
+        return employeeRepository.findAll(pageable);
     }
 
     public Employee createEmp(Employee emp) {

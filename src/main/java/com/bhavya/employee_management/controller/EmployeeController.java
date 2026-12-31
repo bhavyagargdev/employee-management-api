@@ -3,6 +3,7 @@ package com.bhavya.employee_management.controller;
 import com.bhavya.employee_management.service.EmployeeService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,8 +18,8 @@ public class EmployeeController {
     private final EmployeeService employeeService;
 
     @GetMapping
-    public ResponseEntity<List<Employee>> getEmpList(@RequestParam(required = false) String name, @RequestParam(required = false) String department){
-        return ResponseEntity.ok(employeeService.getEmpList(name,department));
+    public ResponseEntity<Page<Employee>> getEmpList(@RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "5") int size, @RequestParam(required = false) String name, @RequestParam(required = false) String department){
+        return ResponseEntity.ok(employeeService.getEmpList(page,size,name,department));
     }
 
     @PostMapping
