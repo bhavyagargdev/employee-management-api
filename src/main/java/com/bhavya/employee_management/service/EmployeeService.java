@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -14,8 +15,9 @@ import org.springframework.stereotype.Service;
 public class EmployeeService {
     private final EmployeeRepository employeeRepository;
 
-    public Page<Employee> getEmpList(int page, int size, String name, String department) {
-        Pageable pageable = PageRequest.of(page,size);
+    public Page<Employee> getEmpList(int page, int size, String name, String department, String sortBy, String sortDir) {
+        Sort sort = ("desc".equalsIgnoreCase(sortDir)) ? Sort.by(sortBy).descending() : Sort.by(sortBy).ascending();
+        Pageable pageable = PageRequest.of(page,size,sort);
         boolean hasName = name!=null && !name.isBlank();
         boolean hasDept = department!=null && !department.isBlank();
         if(hasName && hasDept){

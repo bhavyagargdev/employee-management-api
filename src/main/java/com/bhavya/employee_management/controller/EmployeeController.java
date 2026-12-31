@@ -9,8 +9,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import com.bhavya.employee_management.model.Employee;
 
-import java.util.List;
-
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/employees")
@@ -18,8 +16,8 @@ public class EmployeeController {
     private final EmployeeService employeeService;
 
     @GetMapping
-    public ResponseEntity<Page<Employee>> getEmpList(@RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "5") int size, @RequestParam(required = false) String name, @RequestParam(required = false) String department){
-        return ResponseEntity.ok(employeeService.getEmpList(page,size,name,department));
+    public ResponseEntity<Page<Employee>> getEmpList(@RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "5") int size, @RequestParam(required = false) String name, @RequestParam(required = false) String department, @RequestParam(defaultValue = "id") String sortBy, @RequestParam(defaultValue = "asc") String sortDir){
+        return ResponseEntity.ok(employeeService.getEmpList(page,size,name,department, sortBy, sortDir));
     }
 
     @PostMapping
