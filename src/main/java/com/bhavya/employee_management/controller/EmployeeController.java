@@ -17,8 +17,8 @@ public class EmployeeController {
     private final EmployeeService employeeService;
 
     @GetMapping
-    public ResponseEntity<List<Employee>> getEmpList(){
-        return ResponseEntity.ok(employeeService.getEmpList());
+    public ResponseEntity<List<Employee>> getEmpList(@RequestParam(required = false) String name, @RequestParam(required = false) String department){
+        return ResponseEntity.ok(employeeService.getEmpList(name,department));
     }
 
     @PostMapping

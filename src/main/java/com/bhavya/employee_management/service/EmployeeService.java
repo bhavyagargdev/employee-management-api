@@ -13,7 +13,18 @@ import java.util.List;
 public class EmployeeService {
     private final EmployeeRepository employeeRepository;
 
-    public List<Employee> getEmpList() {
+    public List<Employee> getEmpList(String name, String department) {
+        boolean hasName = name!=null && !name.isBlank();
+        boolean hasDept = department!=null && !department.isBlank();
+        if(hasName && hasDept){
+            return employeeRepository.findByNameContainingIgnoreCaseAndDepartmentIgnoreCase(name,department);
+        }
+        if(hasName){
+            return employeeRepository.findByNameContainingIgnoreCase(name);
+        }
+        if(hasDept){
+            return employeeRepository.findByDepartmentIgnoreCase(department);
+        }
         return employeeRepository.findAll();
     }
 
