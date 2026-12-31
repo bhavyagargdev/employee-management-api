@@ -4,11 +4,14 @@ import com.bhavya.employee_management.exception.EmployeeNotFound;
 import com.bhavya.employee_management.model.Employee;
 import com.bhavya.employee_management.repository.EmployeeRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
@@ -16,6 +19,10 @@ public class EmployeeService {
     private final EmployeeRepository employeeRepository;
 
     public Page<Employee> getEmpList(int page, int size, String name, String department, String sortBy, String sortDir) {
+        Set<String> allowed_sorting = Set.of("id","name","salary","department");
+
+        if(!allowed_sorting.contains(sortBy)) throw new IllegalArgumentException(sortBy);
+
         Sort sort = ("desc".equalsIgnoreCase(sortDir)) ? Sort.by(sortBy).descending() : Sort.by(sortBy).ascending();
         Pageable pageable = PageRequest.of(page,size,sort);
         boolean hasName = name!=null && !name.isBlank();
@@ -33,6 +40,8 @@ public class EmployeeService {
     }
 
     public Employee createEmp(Employee emp) {
+        boolean emailExists = employeeRepository.existsByEmail(emp.getEmail());
+        if(emailExists) throw new DataIntegrityViolationException(emp.getEmail());
         return employeeRepository.save(emp);
     }
 
